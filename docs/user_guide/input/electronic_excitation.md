@@ -2,7 +2,7 @@
 
 These keywords choose the exciton momenta and how PyMEX diagonalises the BSE.
 
-Theory: [Excitons](../methodology/excitons.md).
+Theory: [Excitons](../methodology/electronic_excitation.md).
 
 ## `bse: qpoints`: exciton momenta
 

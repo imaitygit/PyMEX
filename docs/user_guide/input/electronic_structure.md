@@ -55,7 +55,7 @@ Use this block with `engine: wannier90`.
 | `wsvec_file` | file name | required | Minimum-distance replicas (`*_wsvec.dat`). |
 | `win_file` | file name | required | Lattice, atoms and `num_wann` (`*.win`). |
 | `wout_file` | file name | required | Wannier-function centres (`*.wout`). |
-| `wf_location` | `atom_centered`, `nearest_atom`, `wf_centered` | `atom_centered` | Groups orbitals into sites. See [Sites](../methodology/excitons.md#sites). |
+| `wf_location` | `atom_centered`, `nearest_atom`, `wf_centered` | `atom_centered` | Groups orbitals into sites. See [Sites](../methodology/electronic_excitation.md#sites). |
 | `using_mlwf` | boolean | `false` | `true` uses the final (maximally localised) centres. `false` uses the initial projections. |
 
 Ask Wannier90 for these files with `write_hr = true` and `use_ws_distance = true`. 

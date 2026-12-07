@@ -1,7 +1,7 @@
 # Optics
 
 ## Optical conductivity
-The `absorption` block sets the energy grid of the spectrum. Read theory here, [Optical conductivity](../methodology/optical_conductivity.md).
+The `absorption` block sets the energy grid of the spectrum. Read theory here, [Optical conductivity](../methodology/optics.md).
 
 ```yaml
 absorption:

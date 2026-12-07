@@ -307,5 +307,5 @@ PyMEX diagonalises the BSE Hamiltonian one $\mathbf Q$ at a time and keeps the l
 | `elpa` | all ranks, with threads | all excitons, or the lowest `num_eigs` | large matrices when you need the full spectrum (needs ELPA installed) |
 
 !!! info "Keywords for this page"
-    [Exciton parameters](../input/excitons.md),
+    [Exciton parameters](../input/electronic_excitation.md),
     [Electron-hole interaction parameters](../input/eh_interaction.md#include-which-terms-to-use)

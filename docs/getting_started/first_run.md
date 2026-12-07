@@ -45,5 +45,5 @@ memory estimate as it goes.
 
 The absorption spectrum is in `sigma_unpolarized_tb.txt`. The
 [Utilities](../user_guide/utilities.md) page shows how to plot it and the
-excitons, and the [hBN tutorial](../tutorials/CustomTB/hbn.md) explains each
+excitons, and the [hBN tutorial](../tutorials/hbn_custom.md) explains each
 step in detail.

@@ -1,6 +1,6 @@
 # Electron-hole potentials
 
-The electron and hole interact through the screened potential, $W$, in the direct term and the bare potential, $V$, in the exchange term. PyMEX builds both in real space, (see [Excitons](excitons.md#sites)), at distance $r = |\mathbf{R} + \mathbf{t}_{n_2} - \mathbf{t}_{n_1}|$. It uses the minimum image distances. Several screened potentials are available. Choose the one that suits your system, or add your own (see [Extensions](../../developer/extensions.md)).
+The electron and hole interact through the screened potential, $W$, in the direct term and the bare potential, $V$, in the exchange term. PyMEX builds both in real space, (see [Excitons](electronic_excitation.md#sites)), at distance $r = |\mathbf{R} + \mathbf{t}_{n_2} - \mathbf{t}_{n_1}|$. It uses the minimum image distances. Several screened potentials are available. Choose the one that suits your system, or add your own (see [Extensions](../../developer/extensions.md)).
 
 
 

@@ -7,4 +7,4 @@ PyMEX calculations have four main parts, each covered on a separate page. Beyond
 | [Electronic structure](electronic_structure.md) | Where do the electronic bands and wavefunctions come from? |
 | [Electron-hole potentials](potentials.md) | How do the electron and the hole interact? |
 | [Electronic excitation](electronic_excitation.md) | How does PyMEX build and solve the exciton Hamiltonian? |
-| [Optical conductivity](optical_conductivity.md) | How does PyMEX calculate the optical conductivity? |
+| [Optical conductivity](optics.md) | How does PyMEX calculate the optical conductivity? |

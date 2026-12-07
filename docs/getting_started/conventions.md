@@ -26,4 +26,4 @@ See [Electronic structure](../user_guide/methodology/electronic_structure.md).
 
 The potentials \(W\) and \(V\) are negative. The direct term therefore binds
 the exciton, and the exchange term pushes bright states up.
-See [Excitons](../user_guide/methodology/excitons.md).
+See [Excitons](../user_guide/methodology/electronic_excitation.md).

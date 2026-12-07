@@ -27,7 +27,7 @@ io:
 | [General](general.md) | `excitation`, `restart`, `material`, `spin` |
 | [Electronic structure](electronic_structure.md) | `bse: method`, `bse: tb`, `bse: wannier_io`, `bse: custom_tb_io` |
 | [Electron-hole potentials](eh_interaction.md) | `eh_interaction` |
-| [Excitons](excitons.md) | `bse: qpoints`, `diagonalize` |
+| [Excitons](electronic_excitation.md) | `bse: qpoints`, `diagonalize` |
 | [Optics](optics.md) | `absorption` |
 
 ## How to read the tables

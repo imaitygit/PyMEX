@@ -4,7 +4,7 @@ These tests check PyMEX against exact results or against itself.
 
 ## Bands: hBN two-band model
 
-The [hBN tutorial](../tutorials/hbn.md) model has exact band gaps.
+The [hBN tutorial](../tutorials/hbn_custom.md) model has exact band gaps.
 
 | Point | Exact (eV) | PyMEX (eV) |
 |---|---|---|

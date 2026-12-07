@@ -43,5 +43,5 @@ Use `plot_eigval.py` from [Utilities](../user_guide/utilities.md) with
 
 - `gamma_k_shift` does not work with finite \(\mathbf Q\).
 - \(\mathbf Q\) can lie between \(k\)-grid points. The
-  [Wigner–Seitz R set](../user_guide/methodology/potentials.md#the-lattice-vectors-r)
+  [Wigner–Seitz R set](../user_guide/methodology/potentials.md)
   keeps the exchange Hermitian there.

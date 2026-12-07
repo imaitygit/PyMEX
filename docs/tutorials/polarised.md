@@ -33,7 +33,7 @@ other three files.
 
 ## 3. Run both
 
-Run the unpolarised input from [tutorial 2](ws2.md) and this input with the
+Run the unpolarised input from [tutorial 2](wse2.md) and this input with the
 same \(k\)-grid and bands.
 
 ## 4. Compare
