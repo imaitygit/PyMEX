@@ -1,0 +1,82 @@
+# Electronic excitations
+excitation: exciton             # [exciton] 
+restart: from_scratch         # [from_scratch|" "]
+material: 2D
+spin: polarized              # [unpolarized|spinorbit|polarized]
+
+bse: 
+  method: tb                    # [tb]
+  tb:
+    engine: wannier90          # [wannier90|custom_tb]
+    bands:                      # per spin (can differ for magnetic systems)
+      up: {vb_idx: [48,64], cb_idx: [64,80]}
+      dn: {vb_idx: [46,62], cb_idx: [62,78]}
+    kgrid: [3, 3, 1]          # k-points mesh for tight-binding and BSE
+    cb_shift: 0.0             # Scissor conduction band shift
+
+  wannier_io:
+    wf_location: atom_centered  # [atom_centered|nearest_atom|wf_centered]; shared by both spins
+    using_mlwf: false
+    up:
+      hr_file: Bvac_up_hr.dat
+      wsvec_file: Bvac_up_wsvec.dat
+      win_file: Bvac_up.win
+      wout_file: Bvac_up.wout
+    dn:
+      hr_file: Bvac_down_hr.dat
+      wsvec_file: Bvac_down_wsvec.dat
+      win_file: Bvac_down.win
+      wout_file: Bvac_down.wout
+
+  Qpoints:
+    hspoints: [[0.0, 0.0, 0.0]]
+    num_points: 1
+
+# Screened electron-hole interaction
+eh_interaction:
+  space: real                # [real|reciprocal]
+  real:
+    direct:   keldysh_multilayer_numeric   # screened potential (direct term)
+                                           # [keldysh_monolayer_analytic|keldysh_multilayer_numeric]
+                                           # planned: screened_bulk_analytic, screened_slab_analytic
+    exchange: coulomb_layered_analytic     # bare potential (exchange term)
+                                           # [coulomb_layered_analytic]
+                                           # planned: coulomb_bulk_analytic
+    epsilon_t: 1.0
+    epsilon_b: 1.0
+    rho0: [10.0]
+    zav: [0.0]
+    thickness: 2.0
+    a0: [1.45]
+  include:
+    direct: true              # Include direct term
+    exchange: true           # Include exchange term
+    screen_exchange: false
+    updn_exchange: true      # polarized only: exchange coupling between up and dn (false = test without it)
+
+# Absorption spectra
+Absorption:     
+  photon_energy:
+    min: -0.5               # in eV (relative to minimum)
+    max: 6.0                # in eV 
+    step: 0.005             # energy spacing
+    sigma: 0.025            # Gaussian broadening
+
+# Diagonalization
+diagonalize:
+  library: lobpcg       # [lapack|elpa]
+  num_eigs: 400         
+
+# System architecture
+system: cpu               # [cpu|gpu]
+cpu:
+  multithreading: true    # Use multithreading
+
+# IO options
+io:
+  exciton_hamiltonian_file: H_exciton_tb.hdf5       
+  exciton_eigenval_file: Eigval_exciton_tb.hdf5
+  exciton_eigenvec_file: Eigvec_exciton_tb.hdf5
+  exciton_conductivity_file: Conductivity_exciton_tb.hdf5
+  exciton_wfn_rh_file: Exciton_rh_tb.hdf5
+  exciton_wfn_re_file: Exciton_re_tb.hdf5 

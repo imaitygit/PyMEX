@@ -1,0 +1,4 @@
+epsilon_b: 1.0
+epsilon_t: 1.0
+chi_1: 20.0
+C: 180.7

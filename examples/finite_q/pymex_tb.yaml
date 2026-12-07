@@ -1,0 +1,64 @@
+# Exciton bands along Gamma - M - K - Gamma
+excitation: exciton
+restart: from_scratch
+material: 2D
+spin: unpolarized                # [unpolarized|polarized]
+
+bse:
+  method: tb
+  tb:
+    engine: wannier90            # [wannier90|custom_tb]
+    bands:
+      vb_idx: [6, 7]             # valence band index, counting from 0 (Python range)
+      cb_idx: [7, 8]
+    kgrid: [6, 6, 1]             # k-grid for the bands and the BSE
+    cb_shift: 0.0                # scissor shift of the conduction bands (eV)
+  wannier_io:
+    hr_file: WS2_hr.dat
+    wsvec_file: WS2_wsvec.dat
+    win_file: WS2.win
+    wout_file: WS2.wout
+    wf_location: wf_centered     # [atom_centered|nearest_atom|wf_centered]
+    using_mlwf: false
+  qpoints:
+    hspoints:                    # crystal coordinates (units of b1, b2, b3)
+      - [0.0, 0.0, 0.0]          # Gamma
+      - [0.5, 0.0, 0.0]          # M
+      - [0.3333333, 0.3333333, 0.0]   # K
+      - [0.0, 0.0, 0.0]          # Gamma
+    num_points: 10               # points per segment
+
+eh_interaction:
+  space: real
+  real:
+    direct:   keldysh_multilayer_numeric
+    exchange: coulomb_layered_analytic
+    epsilon_t: 1.0
+    epsilon_b: 1.0
+    rho0: [45.09]                # screening length (Angstrom)
+    zav: [4.7]                   # layer height (Angstrom)
+    thickness: 2.0
+    a0: [3.2]                    # lattice constant (Angstrom)
+  include:
+    direct: true
+    exchange: true
+    screen_exchange: false
+
+absorption:
+  photon_energy:
+    min: -0.5                    # eV, relative to the lowest exciton
+    max: 6.0                     # eV, relative to the lowest exciton
+    step: 0.005
+    sigma: 0.025
+
+diagonalize:
+  library: lapack                # [lapack|elpa]
+
+system: cpu
+
+io:
+  exciton_hamiltonian_file: H_exciton_fq_tb.hdf5
+  exciton_eigenval_file: Eigval_exciton_fq_tb.hdf5
+  exciton_eigenvec_file: Eigvec_exciton_fq_tb.hdf5
+  exciton_conductivity_file: Conductivity_exciton_fq_tb.hdf5
+  exciton_wfn_rh_file: Exciton_rh_fq_tb.hdf5

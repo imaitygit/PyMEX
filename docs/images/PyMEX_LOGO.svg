@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="redFade" gradientUnits="userSpaceOnUse" x1="0" y1="471.03999999999996" x2="0" y2="40.96000000000001">
+      <stop offset="0.000" stop-color="#ff1e2d" stop-opacity="1.0000"/>
+      <stop offset="0.050" stop-color="#ff1e2d" stop-opacity="0.9567"/>
+      <stop offset="0.100" stop-color="#ff1e2d" stop-opacity="0.9147"/>
+      <stop offset="0.150" stop-color="#ff1e2d" stop-opacity="0.8741"/>
+      <stop offset="0.200" stop-color="#ff1e2d" stop-opacity="0.8349"/>
+      <stop offset="0.250" stop-color="#ff1e2d" stop-opacity="0.7971"/>
+      <stop offset="0.300" stop-color="#ff1e2d" stop-opacity="0.7608"/>
+      <stop offset="0.350" stop-color="#ff1e2d" stop-opacity="0.7261"/>
+      <stop offset="0.400" stop-color="#ff1e2d" stop-opacity="0.6929"/>
+      <stop offset="0.450" stop-color="#ff1e2d" stop-opacity="0.6613"/>
+      <stop offset="0.500" stop-color="#ff1e2d" stop-opacity="0.6314"/>
+      <stop offset="0.550" stop-color="#ff1e2d" stop-opacity="0.6033"/>
+      <stop offset="0.600" stop-color="#ff1e2d" stop-opacity="0.5770"/>
+      <stop offset="0.650" stop-color="#ff1e2d" stop-opacity="0.5525"/>
+      <stop offset="0.700" stop-color="#ff1e2d" stop-opacity="0.5301"/>
+      <stop offset="0.750" stop-color="#ff1e2d" stop-opacity="0.5099"/>
+      <stop offset="0.800" stop-color="#ff1e2d" stop-opacity="0.4919"/>
+      <stop offset="0.850" stop-color="#ff1e2d" stop-opacity="0.4764"/>
+      <stop offset="0.900" stop-color="#ff1e2d" stop-opacity="0.4638"/>
+      <stop offset="0.950" stop-color="#ff1e2d" stop-opacity="0.4546"/>
+      <stop offset="1.000" stop-color="#ff1e2d" stop-opacity="0.4500"/>
+    </linearGradient>
+    <linearGradient id="blueFade" gradientUnits="userSpaceOnUse" x1="0" y1="471.03999999999996" x2="0" y2="40.96000000000001">
+      <stop offset="0.000" stop-color="#1e50ff" stop-opacity="0.4500"/>
+      <stop offset="0.050" stop-color="#1e50ff" stop-opacity="0.4546"/>
+      <stop offset="0.100" stop-color="#1e50ff" stop-opacity="0.4638"/>
+      <stop offset="0.150" stop-color="#1e50ff" stop-opacity="0.4764"/>
+      <stop offset="0.200" stop-color="#1e50ff" stop-opacity="0.4919"/>
+      <stop offset="0.250" stop-color="#1e50ff" stop-opacity="0.5099"/>
+      <stop offset="0.300" stop-color="#1e50ff" stop-opacity="0.5301"/>
+      <stop offset="0.350" stop-color="#1e50ff" stop-opacity="0.5525"/>
+      <stop offset="0.400" stop-color="#1e50ff" stop-opacity="0.5770"/>
+      <stop offset="0.450" stop-color="#1e50ff" stop-opacity="0.6033"/>
+      <stop offset="0.500" stop-color="#1e50ff" stop-opacity="0.6314"/>
+      <stop offset="0.550" stop-color="#1e50ff" stop-opacity="0.6613"/>
+      <stop offset="0.600" stop-color="#1e50ff" stop-opacity="0.6929"/>
+      <stop offset="0.650" stop-color="#1e50ff" stop-opacity="0.7261"/>
+      <stop offset="0.700" stop-color="#1e50ff" stop-opacity="0.7608"/>
+      <stop offset="0.750" stop-color="#1e50ff" stop-opacity="0.7971"/>
+      <stop offset="0.800" stop-color="#1e50ff" stop-opacity="0.8349"/>
+      <stop offset="0.850" stop-color="#1e50ff" stop-opacity="0.8741"/>
+      <stop offset="0.900" stop-color="#1e50ff" stop-opacity="0.9147"/>
+      <stop offset="0.950" stop-color="#1e50ff" stop-opacity="0.9567"/>
+      <stop offset="1.000" stop-color="#1e50ff" stop-opacity="1.0000"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 256.0 40.96000000000001 A 215.04 215.04 0 0 0 256.0 471.03999999999996 A 107.52 107.52 0 0 0 256.0 256.0 A 107.52 107.52 0 0 1 256.0 40.96000000000001 Z" fill="url(#redFade)"/>
+    <path d="M 256.0 40.96000000000001 A 215.04 215.04 0 0 1 256.0 471.03999999999996 A 107.52 107.52 0 0 0 256.0 256.0 A 107.52 107.52 0 0 1 256.0 40.96000000000001 Z" fill="url(#blueFade)"/>
+  </g>
+  <text x="256.00" y="170.60" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="bold" font-size="81.92" fill="#ffffff">h<tspan dx="1.64" dy="-31.13" font-size="49.15">+</tspan></text>
+  <text x="256.00" y="385.64" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="bold" font-size="81.92" fill="#ffffff">e<tspan dx="1.64" dy="-31.13" font-size="49.15">−</tspan></text>
+</svg>

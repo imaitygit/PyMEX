@@ -1,0 +1,27 @@
+/* PyMEX colour: petrol (teal grey).
+   To change it, edit the hex values below. For a named Material palette
+   instead (e.g. indigo), set primary/accent to that name in mkdocs.yml
+   and delete this block. */
+:root > * {
+  --md-primary-fg-color:        #2F5D62;   /* header bar */
+  --md-primary-fg-color--light: #4A7A80;
+  --md-primary-fg-color--dark:  #234548;
+  --md-accent-fg-color:         #2F5D62;   /* hover, highlights */
+  --md-typeset-a-color:         #2F5D62;   /* links */
+}
+
+/* Dark mode: a lighter tint of the same colour, so links stay readable */
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color:         #7DBBC0;
+  --md-accent-fg-color:         #7DBBC0;
+}
+
+/* Slightly larger display equations */
+.md-typeset .arithmatex { font-size: 1.05em; }
+
+/* Keep keyword names on one line in tables */
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; }
+
+/* Larger header logo; also keeps it visible on small screens */
+.md-header__button.md-logo { display: block !important; margin: 0; padding: 0.1rem; }
+.md-header__button.md-logo img { height: 2.05rem; }

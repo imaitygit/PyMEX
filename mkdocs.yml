@@ -1,0 +1,116 @@
+# ---------------------------------------------------------------------
+# PyMEX documentation
+#   Pages:   docs/        (one Markdown file per page)
+#   Menu:    nav:         (below: which pages appear, in which order)
+#   Colour:  docs/stylesheets/extra.css
+#   Inputs:  examples/    (included in the pages with --8<-- "examples/...")
+# Preview:   mkdocs serve      Check:  mkdocs build --strict
+# ---------------------------------------------------------------------
+site_name: PyMEX
+site_description: Python package for Modelling Electronic eXcitations
+site_author: Indrajit Maity
+# repo_url: https://github.com/<owner>/<repo>     # set at release (adds a GitHub link top right)
+copyright: Copyright &copy; Indrajit Maity
+
+theme:
+  name: material
+  logo: images/pymex_header.svg
+  favicon: images/pymex_header.png
+  palette:                                # light / dark toggle, top right
+    - scheme: default
+      primary: custom                     # colour set in docs/stylesheets/extra.css (petrol / teal grey)
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs                     # top-level menu entries become tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.blocks.caption
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.snippets:                    # include files: --8<-- "examples/hbn/pymex_tb.yaml"
+      base_path: ["."]
+      check_paths: true                   # fail the build if an included file is missing
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - PyMEX documentation: index.md
+  - Getting started:
+    - getting_started/index.md
+    - Installation: getting_started/installation.md
+    - First run: getting_started/first_run.md
+  - User guide:
+    - user_guide/index.md
+    - Methodology:
+      - user_guide/methodology/index.md
+      - Electronic structure: user_guide/methodology/electronic_structure.md
+      - Electron-hole potentials: user_guide/methodology/potentials.md
+      - Electronic excitation: user_guide/methodology/electronic_excitation.md
+      - Optics: user_guide/methodology/optics.md
+    - Input parameters:
+      - user_guide/input/index.md
+      - General: user_guide/input/general.md
+      - Electronic structure: user_guide/input/electronic_structure.md
+      - Electron-hole potentials: user_guide/input/eh_interaction.md
+      - Electronic excitation: user_guide/input/electronic_excitation.md
+      - Optics: user_guide/input/optics.md
+    - Outputs: user_guide/outputs.md
+    - Utilities: user_guide/utilities.md
+    - Parallelism and performance: user_guide/parallelism.md
+    - Troubleshooting and FAQ: user_guide/troubleshooting.md
+  - Tutorials:
+    - tutorials/index.md
+    - "1: hBN, custom tight-binding model": tutorials/hbn_custom.md
+    - "2: hBN from Wannier90": tutorials/hbn_wannier.md
+    - "3: Monolayer WSe2": tutorials/wse2.md
+    - "4: Defects in hBN": tutorials/defect.md
+    - "5: Finite Q": tutorials/finite_q.md
+  - Developer guide:
+    - developer/index.md
+    - Code structure: developer/code_structure.md
+    - Extensions and roadmap: developer/extensions.md
+    - Contributing: developer/contributing.md
+  - About:
+    - about/index.md
+    - Validation: about/validation.md
+    - Changelog: about/changelog.md

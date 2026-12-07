@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "cython>=3.0", "numpy", "scipy"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PyMEX"                       # PyPI name decided at release
+version = "1.0.0"
+description = "Python package for Modelling Electronic eXcitations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Indrajit Maity" }]
+dependencies = [
+  "numpy", "scipy", "h5py", "sympy", "pyyaml",
+  "mpi4py", "threadpoolctl", "psutil",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+test = ["pytest"]
+docs = ["mkdocs-material"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pymex = ["*.pxd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

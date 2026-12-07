@@ -1,3 +1,22 @@
+# build
+build/
+*.egg-info/
+*.so
+src/pymex/cyfunc.c
 __pycache__/
 *.pyc
-src/cyfunc.c
+
+# docs and environments
+site/
+venv*/
+.DS_Store
+
+# run outputs
+*.hdf5
+examples/**/sigma_*.txt
+examples/**/Rvec*.txt
+examples/**/Weight_Rvec.txt
+examples/**/pos_wf.txt
+examples/**/S_indices.txt
+examples/**/*.npy
+examples/**/*.png

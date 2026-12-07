@@ -1,0 +1,84 @@
+# Electronic excitations
+excitation: exciton             # [exciton] 
+restart: from_scratch         # [from_scratch|" "]
+material: 3D                  # ["3D"|"2D"|"1D"|"0D"]
+
+bse: 
+  method: tb                    # [tb]
+  tb:
+    bands:                      
+      engine: wannier90         # [wannier90|custom]
+      vb_idx: [0,1] # valence band index, counting from 0; Python range function
+      cb_idx: [1,2] # Again Python range function;
+    kgrid: [18, 18, 1] #k-points mesh
+
+  wannier_io:
+    engine: wannier90
+    hr_file: H_r_filtered.dat
+    wsvec_file: hBN_wsvec.dat
+    win_file: hBN.win
+    wout_file: hBN.wout
+    wf_location: atom_centered   # [atom_centered|nearest_atom|wf_centered]
+    using_mlwf: false
+
+  Qpoints:
+    hspoints: [[0.0, 0.0, 0.0]] # Gamma point
+    num_points: 1
+
+# Electron-hole interaction
+eh_interaction:
+  space: real                              # [real]
+  real:
+    direct:   keldysh_monolayer_analytic   # screened potential (direct term)
+                                           # [keldysh_monolayer_analytic|keldysh_multilayer_numeric]
+                                           # planned: screened_bulk_analytic, screened_slab_analytic
+    exchange: coulomb_layered_analytic     # bare potential (exchange term)
+                                           # [coulomb_layered_analytic]
+                                           # planned: coulomb_bulk_analytic
+    epsilon_t: 1.0                         # top dielectric
+    epsilon_b: 1.0                         # bottom dielectric
+    rho0: 10                               # screening length (A)
+    a0: 1.45                               # on-site cap (A)
+    zav: 0.0                               # layer mid-plane z (A)
+  include:
+    direct: true
+    exchange: true
+    screen_exchange: false                 # true: exchange uses the 'direct' potential
+
+
+# Absorption spectra
+Absorption:               # 
+  spin: unpolarized          # [unpolarized|polarized|spinorbit]
+  spinorbit:
+    type: perturbation       # [perturbation|full]
+    unfold: false            # [true|false]
+#    m2u_map_file: Moire2unit.hdf5 
+    delta_soc_file: DELTA.hdf5
+    band_file_unpolarized: hBN_unit_unpolar.bands
+    band_file_soc: hBN_unit.bands
+  photon_energy:
+    min: -0.5            # in eV (relative to minimum)
+    max: 6.0               # in eV 
+    step: 0.005             # energy spacing
+    sigma: 0.025       # Gaussian broadening
+
+# Diagonalization
+diagonalize:
+  library: lapack       # [lapack|elpa|petsc/slepc]
+                        # For elpa, run separately.
+
+# System architecture
+system: cpu               # [cpu|gpu]
+cpu:
+  multithreading: true    # Use multithreading
+gpu:
+  streams: 4              # 
+
+# IO options
+io:
+  exciton_hamiltonian_file: H_exciton_tb.hdf5       
+  exciton_eigenval_file: Eigval_exciton_tb.hdf5
+  exciton_eigenvec_file: Eigvec_exciton_tb.hdf5
+  exciton_conductivity_file: Conductivity_exciton_tb.hdf5
+  exciton_wfn_rh_file: Exciton_rh_tb.hdf5
+  exciton_wfn_re_file: Exciton_re_tb.hdf5

@@ -1,0 +1,57 @@
+# hBN two-band model (custom tight-binding engine)
+excitation: exciton
+restart: from_scratch
+material: 2D
+spin: unpolarized               
+
+bse:
+  method: tb
+  tb:
+    engine: custom_tb            
+    bands:
+      vb_idx: [0, 1]             
+      cb_idx: [1, 2]             
+    kgrid: [18, 18, 1]
+  custom_tb_io:
+    hr_file: hBN_hr.dat          
+    geometry_file: hBN_geom.yaml 
+    wf_location: atom_centered
+  qpoints:
+    hspoints: [[0.0, 0.0, 0.0]]  # Q = 0 (crystal coordinates)
+    num_points: 1
+
+eh_interaction:
+  space: real
+  real:
+    direct:   keldysh_monolayer_analytic
+    exchange: coulomb_layered_analytic
+    epsilon_t: 1.0
+    epsilon_b: 1.0
+    rho0: [10.0]                 # screening length (Angstrom): illustrative
+    zav: [0.0]                   # layer height (Angstrom)
+    thickness: 2.0
+    a0: [1.45]                   # lattice constant (Angstrom)
+  include:
+    direct: true
+    exchange: true
+    screen_exchange: false
+
+absorption:
+  photon_energy:
+    min: -0.5                    # eV, relative to the lowest exciton
+    max: 3.0                     # eV, relative to the lowest exciton
+    step: 0.005
+    sigma: 0.025
+
+diagonalize:
+  library: lapack
+
+system: cpu
+
+io:
+  exciton_hamiltonian_file: H_exciton_tb.hdf5
+  exciton_eigenval_file: Eigval_exciton_tb.hdf5
+  exciton_eigenvec_file: Eigvec_exciton_tb.hdf5
+  exciton_conductivity_file: Conductivity_exciton_tb.hdf5
+  exciton_wfn_rh_file: Exciton_rh_tb.hdf5  
+  exciton_wfn_re_file: Exciton_re_tb.hdf5 

@@ -1,0 +1,75 @@
+# Electronic excitations
+excitation: exciton             # [exciton] 
+restart: from_scratch         # [from_scratch|" "]
+material: 2D
+spin: unpolarized            # [unpolarized|spinorbit|polarized]
+
+bse: 
+  method: tb                    # [tb]
+  tb:
+    engine: wannier90          # [wannier90|custom_tb]
+    bands:                      
+      vb_idx: [0,1]             # valence band index, counting from 0; Python range function
+      cb_idx: [1,2]             # Again Python range function;
+    kgrid: [18, 18, 1]          # k-points mesh for tight-binding and BSE
+    cb_shift: 0.0             # Scissor conduction band shift
+
+  wannier_io:
+    hr_file: hBN_hr.dat
+    wsvec_file: hBN_wsvec.dat
+    win_file: hBN.win
+    wout_file: hBN.wout
+    wf_location: atom_centered  # [atom_centered|nearest_atom|wf_centered]
+    using_mlwf: false
+
+  Qpoints:
+    hspoints: [
+     [0.0, 0.0, 0.0]]
+    num_points: 1
+
+# Screened electron-hole interaction
+eh_interaction:
+  space: real                # [real|reciprocal]
+  real:
+    direct:   keldysh_monolayer_analytic   # screened potential (direct term)
+                                           # [keldysh_monolayer_analytic|keldysh_multilayer_numeric]
+                                           # planned: screened_bulk_analytic, screened_slab_analytic
+    exchange: coulomb_layered_analytic     # bare potential (exchange term)
+                                           # [coulomb_layered_analytic]
+                                           # planned: coulomb_bulk_analytic
+    epsilon_t: 1.0
+    epsilon_b: 1.0
+    rho0: [10.0]
+    zav: [0.0]
+    thickness: 2.0
+    a0: [1.45]
+  include:
+    direct: true              # Include direct term
+    exchange: true           # Include exchange term
+    screen_exchange: false
+
+# Absorption spectra
+Absorption:     
+  photon_energy:
+    min: -0.5               # in eV (relative to minimum)
+    max: 3.0                # in eV 
+    step: 0.005             # energy spacing
+    sigma: 0.025            # Gaussian broadening
+
+# Diagonalization
+diagonalize:
+  library: lapack      # [lapack|lobpcg|elpa]
+#  num_eigs: 10         # lowest excitons to keep
+
+# System architecture
+system: cpu               # [cpu|gpu]
+cpu:
+  multithreading: true    # Use multithreading
+
+# IO options
+io:
+  exciton_hamiltonian_file: H_exciton_tb.hdf5       
+  exciton_eigenval_file: Eigval_exciton_tb.hdf5
+  exciton_eigenvec_file: Eigvec_exciton_tb.hdf5
+  exciton_conductivity_file: Conductivity_exciton_tb.hdf5
+  exciton_wfn_rh_file: Exciton_rh_tb.hdf5  

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="redFade" gradientUnits="userSpaceOnUse" x1="0" y1="471.03999999999996" x2="0" y2="40.96000000000001">
+      <stop offset="0.000" stop-color="#ff1e2d"/>
+      <stop offset="0.050" stop-color="#ff2d3b"/>
+      <stop offset="0.100" stop-color="#ff3c49"/>
+      <stop offset="0.150" stop-color="#ff4a56"/>
+      <stop offset="0.200" stop-color="#ff5763"/>
+      <stop offset="0.250" stop-color="#ff656f"/>
+      <stop offset="0.300" stop-color="#ff717b"/>
+      <stop offset="0.350" stop-color="#ff7d86"/>
+      <stop offset="0.400" stop-color="#ff8991"/>
+      <stop offset="0.450" stop-color="#ff949b"/>
+      <stop offset="0.500" stop-color="#ff9ea5"/>
+      <stop offset="0.550" stop-color="#ffa8ae"/>
+      <stop offset="0.600" stop-color="#ffb1b6"/>
+      <stop offset="0.650" stop-color="#ffbabe"/>
+      <stop offset="0.700" stop-color="#ffc1c5"/>
+      <stop offset="0.750" stop-color="#ffc8cc"/>
+      <stop offset="0.800" stop-color="#ffcfd2"/>
+      <stop offset="0.850" stop-color="#ffd4d7"/>
+      <stop offset="0.900" stop-color="#ffd8db"/>
+      <stop offset="0.950" stop-color="#ffdcde"/>
+      <stop offset="1.000" stop-color="#ffdde0"/>
+    </linearGradient>
+    <linearGradient id="blueFade" gradientUnits="userSpaceOnUse" x1="0" y1="471.03999999999996" x2="0" y2="40.96000000000001">
+      <stop offset="0.000" stop-color="#dde5ff"/>
+      <stop offset="0.050" stop-color="#dce4ff"/>
+      <stop offset="0.100" stop-color="#d8e1ff"/>
+      <stop offset="0.150" stop-color="#d4deff"/>
+      <stop offset="0.200" stop-color="#cfd9ff"/>
+      <stop offset="0.250" stop-color="#c8d5ff"/>
+      <stop offset="0.300" stop-color="#c1cfff"/>
+      <stop offset="0.350" stop-color="#bac9ff"/>
+      <stop offset="0.400" stop-color="#b1c2ff"/>
+      <stop offset="0.450" stop-color="#a8bbff"/>
+      <stop offset="0.500" stop-color="#9eb4ff"/>
+      <stop offset="0.550" stop-color="#94acff"/>
+      <stop offset="0.600" stop-color="#89a3ff"/>
+      <stop offset="0.650" stop-color="#7d9aff"/>
+      <stop offset="0.700" stop-color="#7191ff"/>
+      <stop offset="0.750" stop-color="#6587ff"/>
+      <stop offset="0.800" stop-color="#577dff"/>
+      <stop offset="0.850" stop-color="#4a72ff"/>
+      <stop offset="0.900" stop-color="#3c67ff"/>
+      <stop offset="0.950" stop-color="#2d5cff"/>
+      <stop offset="1.000" stop-color="#1e50ff"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 256.0 40.96000000000001 A 215.04 215.04 0 0 0 256.0 471.03999999999996 A 107.52 107.52 0 0 0 256.0 256.0 A 107.52 107.52 0 0 1 256.0 40.96000000000001 Z" fill="url(#redFade)"/>
+    <path d="M 256.0 40.96000000000001 A 215.04 215.04 0 0 1 256.0 471.03999999999996 A 107.52 107.52 0 0 0 256.0 256.0 A 107.52 107.52 0 0 1 256.0 40.96000000000001 Z" fill="url(#blueFade)"/>
+  </g>
+  <circle cx="256.0" cy="256.0" r="202.24" fill="none" stroke="#ffffff" stroke-width="25.60"/>
+  <text x="256.00" y="170.60" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="bold" font-size="81.92" fill="#ffffff">h<tspan dx="1.64" dy="-31.13" font-size="49.15">+</tspan></text>
+  <text x="256.00" y="385.64" text-anchor="middle" font-family="'DejaVu Sans', Arial, Helvetica, sans-serif" font-weight="bold" font-size="81.92" fill="#ffffff">e<tspan dx="1.64" dy="-31.13" font-size="49.15">−</tspan></text>
+</svg>
