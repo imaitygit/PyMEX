@@ -7,6 +7,13 @@ orthonormal orbitals, usually Wannier functions from [Wannier90](https://wannier
 It gives you exciton energies, exciton wavefunctions and optical spectra. 
 It runs in parallel with MPI across nodes and with threads across cores.
 
+# PyMEX
+
+!!! note "Development version"
+    These pages describe PyMEX v1.0, now in testing on the `develop` branch.
+    Install it with `git clone --branch develop https://github.com/imaitygit/PyMEX.git`.
+
+
 ## Key capabilties
 
 - Calculates electronic structure from a Wannier90 Hamiltonian or from your own tight-binding model.

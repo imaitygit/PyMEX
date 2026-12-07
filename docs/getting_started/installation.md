@@ -11,9 +11,13 @@ brew install open-mpi libomp
 **2. Get PyMEX (Choose the version)**
 
 ```bash
-git clone --branch v1.0.0 https://github.com/imaitygit/PyMEX.git
+git clone --branch develop https://github.com/imaitygit/PyMEX.git
 cd PyMEX
 ```
+
+!!! note "Development version"
+    PyMEX v1.0 is in testing on the `develop` branch. The default branch
+    (`main`) still holds the legacy version. 
 
 **3. Install**
 
