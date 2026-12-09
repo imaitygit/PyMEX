@@ -8,7 +8,7 @@ It gives you exciton energies, exciton wavefunctions and optical spectra.
 It runs in parallel with MPI across nodes and with threads across cores.
 
 <p align="center">
-  <img src="../images/pymex_front.png" width="750"
+  <img src="images/pymex_front.png" width="750"
        alt="Schematic of excitons in a WSe2/WS2/WSe2 moiré trilayer">
 </p>
 
