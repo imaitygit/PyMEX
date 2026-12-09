@@ -11,6 +11,7 @@ Rules
   * each rank on its own cores (launcher binding kept, else pinned; macOS cannot pin)
   * one thread pool at a time: P.kernel() gives OpenMP the threads and BLAS 1,
     P.blas() gives BLAS the threads. Enter them outside loops (~1 ms each time).
+pyelpa, if installed, is imported before mpi4py, which it requires.
 Input errors (bad thread count, missing threadpoolctl) stop the run; anything the
 machine cannot fully give is reduced and noted, printed by P.report().
 """
@@ -83,6 +84,22 @@ def setup(threads=None, pin=True, thread_level="funneled"):
   if late:
     notes.append(f"{', '.join(late)} imported before pymex: thread pools may already "
                  "exist; import pymex first in the main script.")
+
+  # pyelpa (optional) refuses to load once mpi4py is imported, so it is imported
+  # here, first. It loads NumPy, so the thread variables are set before it to the
+  # requested count; if setup() lowers the count below, P.blas() and P.kernel()
+  # apply the lower value at run time.
+  req = threads if threads is not None else os.environ.get(
+          "PYMEX_THREADS", os.environ.get("OMP_NUM_THREADS", "1")).split(",")[0]
+  if str(req).strip().isdigit() and int(req) >= 1:
+    for var in _THREAD_ENV:
+      os.environ[var] = str(int(req))
+  try:
+    import pyelpa  # noqa: F401
+  except Exception as e:                              # not installed, or failed to load
+    if not isinstance(e, ImportError) or "pyelpa" not in str(e):
+      notes.append(f"pyelpa could not be loaded ({type(e).__name__}: {e}); "
+                   "diagonalize: library: elpa will not be available.")
 
   import mpi4py
   mpi4py.rc.thread_level = thread_level
@@ -158,7 +175,6 @@ def _abort(comm, msg):
   """Rank 0 prints msg, then every rank stops (abort_f cannot be imported this early)."""
   if comm.Get_rank() == 0:
     print(f"ERROR: {msg}", flush=True)
-  comm.Barrier()                                      # let rank 0 print first
   comm.Abort(1)
 
 

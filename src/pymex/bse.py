@@ -1,10 +1,10 @@
-from .mpi_env import comm, size, rank, root, MPI, P     
-
 try:
   from pyelpa import DistributedMatrix
   HAS_ELPA = True
-except ImportError:
+except Exception:
   HAS_ELPA = False
+
+from .mpi_env import comm, size, rank, root, MPI, P     
 
 import os
 import shutil
