@@ -35,7 +35,7 @@ It runs in parallel with MPI across nodes and with threads across cores.
 - :material-download: **[Getting started](getting_started/index.md)**: Install PyMEX and run your first calculation.
 - :material-book-open-variant: **[User guide](user_guide/index.md)**: Methods, input parameters, the outputs.
 - :material-school: **[Tutorials](tutorials/index.md)**: Worked examples and sample inputs.
-- :material-wrench: **[Developer guide](developer/index.md)**: How the code is organised and how to extend it.
+- :material-help-circle: **[Getting help](about/help.md)**: Questions, bug reports and contributing.
 
 </div>
 
