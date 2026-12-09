@@ -5,13 +5,6 @@ to add it. If you need one of these, open an issue or contact the authors.
 
 ## Planned
 
-| Feature | Where it goes | Notes |
-|---|---|---|
-| `spin: spinorbit` (spinor BSE) | `bse.py`, `read_yaml.check_spin` | One block with spinor bands and \(\eta = 1\). The kernel already takes `eta_x`. |
-| Wavefunctions at finite \(\mathbf Q\) | `get_exciton_wfn` | Needs the bands at \(\mathbf k + \mathbf Q\). |
-| Exchange in reciprocal space | `potential.py` | For bulk systems, where the real-space sum converges slowly. |
-| Cache \(W(\mathbf k-\mathbf k')\) | `H_optfull_thread` | Each \(\mathbf k - \mathbf k'\) repeats across rows. |
-| Package and API docs | `pyproject.toml`, `mkdocstrings` | `pip install pymex` and docs built from docstrings. |
 
 ## Add a new potential
 
