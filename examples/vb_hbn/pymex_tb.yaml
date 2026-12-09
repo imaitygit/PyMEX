@@ -8,11 +8,11 @@ bse:
   method: tb                    # [tb]
   tb:
     engine: wannier90          # [wannier90|custom_tb]
-    bands:                      # per spin (can differ for magnetic systems)
-      up: {vb_idx: [48,64], cb_idx: [64,80]}
-      dn: {vb_idx: [46,62], cb_idx: [62,78]}
+    bands:                      # per spin 
+      up: {vb_idx: [40,64], cb_idx: [64,88]}
+      dn: {vb_idx: [38,62], cb_idx: [62,86]}
     kgrid: [3, 3, 1]          # k-points mesh for tight-binding and BSE
-    cb_shift: 0.0             # Scissor conduction band shift
+    cb_shift: 1.0             # Scissor conduction band shift
 
   wannier_io:
     wf_location: atom_centered  # [atom_centered|nearest_atom|wf_centered]; shared by both spins
@@ -52,7 +52,7 @@ eh_interaction:
     direct: true              # Include direct term
     exchange: true           # Include exchange term
     screen_exchange: false
-    updn_exchange: true      # polarized only: exchange coupling between up and dn (false = test without it)
+    updn_exchange: false      # polarized only: exchange coupling between up and dn (false = test without it)
 
 # Absorption spectra
 Absorption:     
@@ -64,8 +64,8 @@ Absorption:
 
 # Diagonalization
 diagonalize:
-  library: lobpcg       # [lapack|elpa]
-  num_eigs: 400         
+  library: elpa       # [lapack|elpa]
+  num_eigs: 400
 
 # System architecture
 system: cpu               # [cpu|gpu]

@@ -1946,7 +1946,8 @@ class BSE(object):
           H_eh = self._read_H_eh(f, iQ)                # (re, re), spin blocks assembled
           re   = H_eh.shape[0]
           self.is_hermitian(H_eh)
-          eigval, eigvec, solver = dense_eigh(H_eh, num_eigs)
+          with P.blas():                              # LAPACK on root's BLAS threads
+            eigval, eigvec, solver = dense_eigh(H_eh, num_eigs)
           if iQ == 0:
             print_f(f"Using solver: {solver} | matrix size: {re}x{re}")
           eigval_file.create_dataset(f"Q{iQ}", data=eigval)
@@ -2048,7 +2049,8 @@ class BSE(object):
     for iQ in range(nQ):
       with h5py.File(io_files["Ham_file"], "r") as f:
         H_loc = self._read_H_rows(f, iQ, r0, r1)
-      eigval, eigvec, residual = lobpcg_distributed(H_loc, r0, r1, num_eigs, tol, maxiter)
+      with P.blas():                                  # matrix products on BLAS threads
+        eigval, eigvec, residual = lobpcg_distributed(H_loc, r0, r1, num_eigs, tol, maxiter)
       del H_loc
       if rank == root:
         eigval_file.create_dataset(f"Q{iQ}", data=eigval)

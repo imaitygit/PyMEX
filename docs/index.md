@@ -7,7 +7,10 @@ orthonormal orbitals, usually Wannier functions from [Wannier90](https://wannier
 It gives you exciton energies, exciton wavefunctions and optical spectra. 
 It runs in parallel with MPI across nodes and with threads across cores.
 
-# PyMEX
+<p align="center">
+  <img src="../images/pymex_front.png" width="750"
+       alt="Schematic of excitons in a WSe2/WS2/WSe2 moiré trilayer">
+</p>
 
 !!! note "Development version"
     These pages describe PyMEX v1.0, now in testing on the `develop` branch.
