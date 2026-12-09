@@ -79,3 +79,73 @@ srun -n 2 python -c "import pymex; print('rank', pymex.rank, 'of', pymex.size)"
     - Developers can install with `pip install -e ".[test,plot]"`. You never need
     to run `setup.py` yourself; after changing `cyfunc.pyx`, run
     `pip install -e .` again.
+
+
+??? info "ELPA installation"
+
+    ELPA diagonalises large BSE matrices across MPI ranks. On a laptop,
+    `library: lapack` is usually enough.
+
+    **1. On macOS**
+
+    *1a. Install the tools*
+
+    ```bash
+    brew install gcc gcc@15 open-mpi scalapack openblas autoconf automake libtool make
+    pip install cython pytest
+    ```
+
+    *1b. Get ELPA*
+
+    ```bash
+    git clone --branch new_release_2026.02.002 --depth 1 https://github.com/marekandreas/elpa.git elpa-2026.02.002
+    cd elpa-2026.02.002 && ./autogen.sh && mkdir build && cd build
+    ```
+
+    *1c. Build and install*
+
+    ```bash
+    export OMPI_FC=gfortran-15
+    ../configure --prefix=$HOME/soft/elpa-2026.02.002 \
+      CC=mpicc CXX=mpicxx FC=mpifort CPP="gcc-15 -E" CFLAGS="-O3" FCFLAGS="-O3" \
+      SCALAPACK_LDFLAGS="-L$(brew --prefix scalapack)/lib -lscalapack -L$(brew --prefix openblas)/lib -lopenblas" \
+      PYTHON_INCLUDE="-I$(python -c 'import sysconfig; print(sysconfig.get_paths()["include"])')" \
+      NUMPY_INCLUDE="-I$(python -c 'import numpy; print(numpy.get_include())')" \
+      --disable-sse-kernels --disable-sse-assembly-kernels \
+      --disable-avx-kernels --disable-avx2-kernels --disable-avx512-kernels \
+      --disable-affinity-checking --disable-mpi-module \
+      --with-test-programs=no --disable-c-tests --enable-python
+    gmake FORTRAN_CPP="cpp-15 -P -traditional -Wall -Werror"
+    gmake FORTRAN_CPP="cpp-15 -P -traditional -Wall -Werror" install
+    ```
+
+    gfortran 16.2 hides ELPA's C interface (GCC bug PR126872), hence
+    gfortran 15.
+
+    **2. On HPC services**
+
+    Load a compiler (GCC 15 or earlier), MPI and ScaLAPACK, then follow 1b
+    and configure with
+
+    ```bash
+    ../configure --prefix=$HOME/soft/elpa-2026.02.002 \
+      CC=mpicc CXX=mpicxx FC=mpifort CFLAGS="-O3" FCFLAGS="-O3" \
+      SCALAPACK_LDFLAGS="-L/path/to/scalapack/lib -lscalapack" \
+      PYTHON_INCLUDE="-I$(python -c 'import sysconfig; print(sysconfig.get_paths()["include"])')" \
+      NUMPY_INCLUDE="-I$(python -c 'import numpy; print(numpy.get_include())')" \
+      --with-test-programs=no --disable-c-tests --enable-python
+    make -j 8 && make install
+    ```
+
+    On Cray systems (ARCHER2), use `CC=cc CXX=CC FC=ftn`.
+
+    **3. Make `pyelpa` visible and check**
+
+    ```bash
+    echo "$HOME/soft/elpa-2026.02.002/lib/python3.13/site-packages" > \
+      "$(python -c 'import site; print(site.getsitepackages()[0])')/elpa.pth"
+    mpirun -n 2 python -c "from pyelpa import DistributedMatrix; print('pyelpa OK')"
+    ```
+
+    Replace `3.13` with your Python version. Then set `library: elpa` under
+    `diagonalize:`.
