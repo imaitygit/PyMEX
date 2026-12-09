@@ -20,3 +20,5 @@ examples/**/pos_wf.txt
 examples/**/S_indices.txt
 examples/**/*.npy
 examples/**/*.png
+examples/**/params.txt
+examples/**/phi_q.txt
