@@ -1,6 +1,6 @@
 # Validation
 
-These tests check PyMEX against exact results or against itself.
+These tests check PyMEX against exact results or against itself (Work in progress).
 
 ## Bands: hBN two-band model
 
@@ -16,7 +16,7 @@ The [hBN tutorial](../tutorials/hbn_custom.md) model has exact band gaps.
 
 With identical up and down models, the polarised run reproduces the
 unpolarised singlet and the triplet. See
-[tutorial 3](../tutorials/polarised.md).
+[tutorial 4](../tutorials/polarised.md).
 
 ## Exciton Hamiltonian kernel
 
@@ -36,4 +36,4 @@ for all three `wf_location` options.
 
 ## Add a test
 
-Add a section with: what you test, the reference, and the agreement.
+Blah blah ....

@@ -13,12 +13,12 @@ H(\mathbf k) =
 -t\, f^*(\mathbf k) & -\Delta/2
 \end{pmatrix},
 \qquad
-f(\mathbf k) = \sum_{j=1}^{3} e^{i\mathbf k\cdot\boldsymbol\delta_j},
+f(\mathbf k) = \sum_{j=1}^{3} e^{i\mathbf k\cdot\mathbf d_j},
 \qquad
 E_\pm(\mathbf k) = \pm\sqrt{(\Delta/2)^2 + t^2 |f(\mathbf k)|^2}.
 $$
 
-Here $\boldsymbol\delta_j$ are the vectors from a B atom to its three N
+Here $\mathbf d_j$ are the vectors from a B atom to its three N
 neighbours, of length $a/\sqrt{3}$. We use $t = 2.7$ eV, $\Delta = 4.5$ eV
 and $a = 2.50$ Å.
 

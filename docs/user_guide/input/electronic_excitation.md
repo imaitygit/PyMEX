@@ -38,8 +38,11 @@ diagonalize:
 
 | Keyword | Values | Default | What it does |
 |---|---|---|---|
-| `library` | `lapack`, `elpa` | `lapack` | `lapack` diagonalises on one rank. `elpa` shares the matrix across all ranks. |
-| `num_eigs` | integer | all | Keeps only the lowest `num_eigs` excitons. |
+| `library` | `lapack`, `elpa`, `lobpcg` | `lapack` | `lapack` uses one rank. `elpa` and `lobpcg` share the matrix across ranks. |
+| `num_eigs` | integer | all | Keeps the lowest `num_eigs` excitons. |
+| `tol` | number | `1e-6` | `lobpcg` convergence threshold. |
+| `maxiter` | integer | `500` | `lobpcg` maximum iterations. |
 
-Use `elpa` when the matrix does not fit in the memory of one rank. It needs
-ELPA and `pyelpa` (see [Installation](../../getting_started/installation.md)).
+Use `lapack` for matrices that fit on one node, `elpa` for larger ones, and
+`lobpcg` when ELPA is not available and only a small fraction of the
+excitons is needed (see [Installation](../../getting_started/installation.md)).

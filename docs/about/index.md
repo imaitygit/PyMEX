@@ -13,4 +13,4 @@
 |---|---|
 | [Validation](validation.md) | Tests of PyMEX against exact results |
 | [Changelog](changelog.md) | Changes in each version |
-
+| [Getting help](help.md) | Questions, bug reports and contributing |

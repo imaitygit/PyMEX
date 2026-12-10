@@ -105,6 +105,7 @@ nav:
     - "3: Monolayer WSe2": tutorials/wse2.md
     - "4: Defects in hBN": tutorials/defect.md
     - "5: Finite Q": tutorials/finite_q.md
+    - "6: Monolayer WSe2 via spinor BSE": tutorials/wse2_soc.md
   - About:
     - about/index.md
     - Validation: about/validation.md
