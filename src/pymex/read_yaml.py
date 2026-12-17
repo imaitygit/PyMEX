@@ -361,11 +361,21 @@ def check_bse(bse):
 
 def check_eh_interaction(eh_interaction):
   """
-  Check if the electron-hole interaction type is valid.
+  Check if the electron-hole interaction type is valid, and that the
+  parameters used by the chosen potentials are set.
   """
   valid_direct   = {'keldysh_monolayer_analytic', 'keldysh_multilayer_numeric',
-                    'keldysh_monolayer_analytic_vectorised', 'screened_bulk_analytic'}
+                    'screened_bulk_analytic'}
   valid_exchange = {'coulomb_layered_analytic', 'coulomb_bulk_analytic'}
+
+  # Parameters each potential uses (see bse.get_potential_in_realspace)
+  uses = {
+    'keldysh_monolayer_analytic':            ("epsilon_t", "epsilon_b", "rho0", "a0"),
+    'keldysh_multilayer_numeric':            ("epsilon_t", "epsilon_b", "rho0", "zav", "a0"),
+    'screened_bulk_analytic':                ("epsilon_inf", "a0"),
+    'coulomb_layered_analytic':              ("epsilon_t", "epsilon_b", "zav", "a0"),
+    'coulomb_bulk_analytic':                 ("a0",),
+  }
 
   def fail(msg):
     abort_f(f"ERROR: {msg} Aborting...")
@@ -377,15 +387,18 @@ def check_eh_interaction(eh_interaction):
     real = eh_interaction["real"]
     direct = real.get("direct", f"{real.get('potential')}_{real.get('layer')}_{real.get('type')}")
     exchange = real.get("exchange")
-    for key in ("epsilon_t", "epsilon_b", "rho0", "zav", "a0"):
-      if real.get(key) is None:
-        fail(f"'eh_interaction: real: {key}' must be set.")
-    if direct == "screened_bulk_analytic" and real.get("epsilon_inf") is None:
-      fail("'eh_interaction: real: epsilon_inf' must be set for screened_bulk_analytic.")
     if direct not in valid_direct:
       fail(f"Invalid direct potential {direct}. Must be one of: {valid_direct}")
     if exchange not in valid_exchange:
       fail(f"Invalid exchange potential {exchange}. Must be one of: {valid_exchange}")
+    include = eh_interaction["include"]
+    for name, used in ((direct, include["direct"]),
+                       (exchange, include["exchange"] and not include.get("screen_exchange", False))):
+      if not used:
+        continue
+      for key in uses[name]:
+        if real.get(key) is None:
+          fail(f"'eh_interaction: real: {key}' must be set for {name}.")
   elif space == 'reciprocal':
     file = (eh_interaction.get("reciprocal") or {}).get("file")
     if file is None:

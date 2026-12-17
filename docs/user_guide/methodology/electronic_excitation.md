@@ -20,54 +20,6 @@ Here, the first term represents the energy required to create a free electron–
 
 ### Sites
 
-PyMEX groups orbitals into sites $I$. A site is either one orbital (`wf_centered`) or all orbitals on one atom (`atom_centered`, `nearest_atom`). The potentials act between sites. 
-
-### Direct term
-
-The direct term is expressed as,
-
-$$
-K^{d}_{cv\mathbf k \mathbf Q,\,c'v'\mathbf k' \mathbf Q} = \int d\mathbf r\, d\mathbf r'\;
-\psi^*_{c,\mathbf k+\mathbf Q}(\mathbf r)\,\psi_{c',\mathbf k'+\mathbf Q}(\mathbf r)\;
-W(\mathbf r,\mathbf r')\;
-\psi_{v\mathbf k}(\mathbf r')\,\psi^*_{v'\mathbf k'}(\mathbf r').
-$$
-
-Using a Wannier basis, $\psi_{m\mathbf k}(\mathbf r) = \frac{1}{\sqrt{N_k}}\sum_{\mathbf R} e^{i\mathbf k\cdot\mathbf R}\sum_n C^{\mathbf k}_{nm}\,\phi_n(\mathbf r-\mathbf R-\mathbf t_n)$, the direct term can be approximated as,
-
-$$
-K^{d}_{cv\mathbf k \mathbf Q,\,c'v'\mathbf k' \mathbf Q} \approx \frac{1}{N_k}\sum_{\mathbf R,n_1,n_3}
-\big(C^{\mathbf k+\mathbf Q}_{n_1c}\big)^*\,C^{\mathbf k'+\mathbf Q}_{n_1c'}\;
-C^{\mathbf k}_{n_3v}\,\big(C^{\mathbf k'}_{n_3v'}\big)^*\;
-W(\mathbf R+\mathbf t_{n_3}-\mathbf t_{n_1})\;
-e^{i(\mathbf k-\mathbf k')\cdot\mathbf R}.
-$$
-
-$\mathbf Q$ enters only through the conduction band coefficients. Its phases cancel, so the direct term depends only on $\mathbf k-\mathbf k'$.
-
-### Exchange term
-
-The exchange term is expressed as,
-
-$$
-K^{x}_{cv\mathbf k \mathbf Q,\,c'v'\mathbf k' \mathbf Q} = \int d\mathbf r\, d\mathbf r'\;
-\psi^*_{c,\mathbf k+\mathbf Q}(\mathbf r)\,\psi_{v\mathbf k}(\mathbf r)\;
-V(\mathbf r,\mathbf r')\;
-\psi_{c',\mathbf k'+\mathbf Q}(\mathbf r')\,\psi^*_{v'\mathbf k'}(\mathbf r').
-$$
-
-Using the same Wannier basis, the exchange term can be approximated as,
-
-$$
-K^{x}_{cv\mathbf k \mathbf Q,\,c'v'\mathbf k' \mathbf Q} \approx \frac{1}{N_k}\sum_{\mathbf R,n_1,n_3}
-\big(C^{\mathbf k+\mathbf Q}_{n_1c}\big)^*\,C^{\mathbf k}_{n_1v}\;
-C^{\mathbf k'+\mathbf Q}_{n_3c'}\,\big(C^{\mathbf k'}_{n_3v'}\big)^*\;
-V(\mathbf R+\mathbf t_{n_3}-\mathbf t_{n_1})\;
-e^{i\mathbf Q\cdot\mathbf R}.
-$$
-
-### Sites
-
 PyMEX groups orbitals into sites $I$. A site is either one orbital (`wf_centered`) or all orbitals on one atom (`atom_centered`, `nearest_atom`). The potentials act between sites.
 
 ### Direct term
